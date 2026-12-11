@@ -499,8 +499,34 @@ export function InvitationPage() {
           <div className="venue-grid">
             {config.venues.map((venue) => (
               <div key={venue.id} className="venue-card reveal">
-                <div>
-                  <span className="eyebrow">{venue.eyebrow}</span>
+                <div className="venue-card-body">
+                  <svg
+                    className="venue-crest"
+                    viewBox="0 0 80 28"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M4 20C18 20 28 12 40 4C52 12 62 20 76 20"
+                      stroke="currentColor"
+                      strokeWidth="0.9"
+                      strokeOpacity="0.65"
+                    />
+                    <path
+                      d="M22 22C29 19 35 14 40 9C45 14 51 19 58 22"
+                      stroke="currentColor"
+                      strokeWidth="0.8"
+                      strokeOpacity="0.4"
+                    />
+                    <path
+                      d="M40 13L43.5 18L40 23L36.5 18L40 13Z"
+                      stroke="currentColor"
+                      strokeWidth="0.95"
+                    />
+                    <circle cx="40" cy="18" r="1.2" fill="currentColor" />
+                  </svg>
+
+                  <span className="venue-badge">{venue.eyebrow}</span>
 
                   <div className="venue-divider" aria-hidden="true">
                     <span>✦</span>
@@ -508,7 +534,7 @@ export function InvitationPage() {
 
                   <h2>{venue.name}</h2>
 
-                  <p>{venue.dateLabel}</p>
+                  <p className="venue-date-pill">{venue.dateLabel}</p>
                 </div>
 
                 <a
@@ -517,7 +543,34 @@ export function InvitationPage() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  View on Google Maps
+                  <span className="venue-pin-badge" aria-hidden="true">
+                    <svg
+                      className="venue-pin-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M12 21s-6-5.35-6-10.5a6 6 0 1 1 12 0C18 15.65 12 21 12 21Z" />
+                      <circle cx="12" cy="10.5" r="2.2" />
+                    </svg>
+                  </span>
+                  <span className="venue-map-label">View on Google Maps</span>
+                  <svg
+                    className="venue-arrow-icon"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 14L14 6" />
+                    <path d="M7.5 6H14V12.5" />
+                  </svg>
                 </a>
               </div>
             ))}

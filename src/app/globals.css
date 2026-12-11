@@ -2516,54 +2516,113 @@ textarea:focus-visible {
 .venue-card {
   position: relative;
   width: 100%;
-  max-width: 850px;
+  max-width: 460px;
   margin: 0 auto;
-  padding: 64px 28px;
+  padding: 68px 32px 48px;
+  border-radius: 230px 230px 10px 10px / 145px 145px 10px 10px;
+  overflow: hidden;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  background: radial-gradient(
-    circle at 50% 0%,
-    color-mix(in srgb, var(--mauve) 18%, transparent),
-    transparent 42%
+  background:
+    radial-gradient(
+      ellipse 72% 48% at 50% 18%,
+      color-mix(in srgb, var(--champagne) 22%, transparent),
+      transparent 70%
     ),
-    var(--plum);
+    radial-gradient(
+      circle at 50% 100%,
+      color-mix(in srgb, var(--mauve) 24%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(
+      175deg,
+      color-mix(in srgb, var(--plum) 92%, black) 0%,
+      var(--plum) 46%,
+      color-mix(in srgb, var(--plum) 86%, var(--mauve)) 100%
+    );
   color: var(--ivory);
-  border: 1px solid
-    color-mix(
-    in srgb,
-    var(--champagne) 55%,
-    transparent
-    );
-  box-shadow: 0 28px 70px
-    color-mix(
-    in srgb,
-    var(--plum) 16%,
-    transparent
-    );
+  border: 1px solid color-mix(in srgb, var(--champagne) 62%, transparent);
+  box-shadow:
+    0 28px 70px color-mix(in srgb, var(--plum) 22%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--champagne) 35%, transparent);
+  transition: transform .4s cubic-bezier(.2,.75,.25,1), box-shadow .4s ease, border-color .4s ease;
 }
 
-/* subtle inner border */
+.venue-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--champagne);
+  box-shadow:
+    0 34px 80px color-mix(in srgb, var(--plum) 28%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--champagne) 55%, transparent);
+}
 
+/* arched inner filigree border */
 .venue-card::before {
   content: "";
   position: absolute;
-  inset: 12px;
-  border: 1px solid
-    color-mix(
-    in srgb,
-    var(--champagne) 24%,
-    transparent
-    );
+  inset: 11px;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--champagne) 38%, transparent);
   pointer-events: none;
+  z-index: 1;
 }
 
-.venue-card .eyebrow {
+/* delicate diamond jaali lattice texture */
+.venue-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .55;
+  background-image:
+    linear-gradient(
+      30deg,
+      transparent 49.4%,
+      color-mix(in srgb, var(--champagne) 6%, transparent) 50%,
+      transparent 50.6%
+    ),
+    linear-gradient(
+      150deg,
+      transparent 49.4%,
+      color-mix(in srgb, var(--champagne) 6%, transparent) 50%,
+      transparent 50.6%
+    );
+  background-size: 36px 62px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black, transparent 90%);
+}
+
+.venue-card-body {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.venue-crest {
+  width: 78px;
+  height: 28px;
   color: var(--champagne);
+  margin-bottom: 14px;
+}
+
+.venue-badge {
+  display: inline-block;
+  padding: 6px 15px;
+  border: 1px solid color-mix(in srgb, var(--champagne) 42%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--champagne) 10%, transparent);
+  font-size: .62rem;
+  font-weight: 650;
+  letter-spacing: .24em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--champagne) 78%, var(--ivory));
 }
 
 /* small divider */
@@ -2573,95 +2632,192 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin: 20px auto 26px;
+  margin: 18px auto 22px;
   color: var(--champagne);
 }
 
-.venue-divider::before, .venue-divider::after {
+.venue-divider::before {
   content: "";
-  width: 44px;
+  width: 56px;
   height: 1px;
-  background: color-mix(
-    in srgb,
-    var(--champagne) 60%,
-    transparent
-    );
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--champagne) 75%, transparent)
+  );
+}
+
+.venue-divider::after {
+  content: "";
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(
+    to left,
+    transparent,
+    color-mix(in srgb, var(--champagne) 75%, transparent)
+  );
 }
 
 .venue-divider span {
-  font-size: .65rem;
+  font-size: .68rem;
 }
 
 /* Venue name */
 
 .venue-card h2 {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   margin: 0;
   color: var(--ivory);
   font-family: var(--font-script);
-  font-size: clamp(2.3rem, 4.5vw, 3.25rem);
+  font-size: clamp(2.45rem, 4.6vw, 3.35rem);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.06;
+  text-shadow: 0 2px 20px color-mix(in srgb, var(--champagne) 24%, transparent);
 }
 
-/* Address */
+/* Date pill */
 
-.venue-card p {
+.venue-card p.venue-date-pill {
   position: relative;
-  z-index: 1;
-  max-width: 520px;
-  margin: 24px auto 32px;
-  color: color-mix(
-    in srgb,
-    var(--ivory) 70%,
-    transparent
-    );
+  z-index: 2;
+  display: inline-block;
+  margin: 22px auto 32px;
+  padding: 8px 18px;
+  border-top: 1px solid color-mix(in srgb, var(--champagne) 30%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--champagne) 30%, transparent);
+  color: color-mix(in srgb, var(--ivory) 88%, var(--lavender));
   font-family: var(--font-display);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: 1.04rem;
+  font-style: italic;
+  letter-spacing: .02em;
+  line-height: 1.4;
 }
 
 /* Map button */
 
 .venue-map-button {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 11px;
   min-height: 48px;
-  padding: 12px 24px;
-  border: 1px solid var(--champagne);
-  color: var(--ivory);
-  font-size: .62rem;
-  font-weight: 600;
-  letter-spacing: .18em;
+  padding: 6px 18px 6px 7px;
+  border: 1px solid color-mix(in srgb, var(--champagne) 72%, var(--ivory));
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ivory) 96%, white) 0%,
+    var(--ivory) 55%,
+    color-mix(in srgb, var(--lavender) 78%, var(--ivory)) 100%
+  );
+  color: var(--plum);
+  font-size: .61rem;
+  font-weight: 700;
+  letter-spacing: .16em;
   text-decoration: none;
   text-transform: uppercase;
-  transition: background .25s ease,
-    color .25s ease,
-    transform .25s ease;
+  box-shadow:
+    inset 0 0 0 2px var(--ivory),
+    inset 0 0 0 3px color-mix(in srgb, var(--champagne) 36%, transparent),
+    0 12px 28px rgba(0, 0, 0, .24);
+  transition:
+    transform .3s cubic-bezier(.2,.75,.25,1),
+    box-shadow .3s ease,
+    border-color .3s ease;
+}
+
+.venue-map-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 255, 255, .65) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  transition: transform .65s ease;
+  pointer-events: none;
+}
+
+.venue-pin-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(
+    135deg,
+    var(--champagne),
+    color-mix(in srgb, var(--mauve) 48%, var(--champagne))
+  );
+  color: var(--ivory);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--plum) 25%, transparent);
+  transition: transform .3s ease;
+}
+
+.venue-pin-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.venue-map-label {
+  position: relative;
+}
+
+.venue-arrow-icon {
+  width: 13px;
+  height: 13px;
+  color: var(--mauve);
+  transition: transform .3s ease, color .3s ease;
 }
 
 .venue-map-button:hover {
-  background: var(--champagne);
-  color: var(--plum);
+  border-color: var(--ivory);
+  box-shadow:
+    inset 0 0 0 2px var(--ivory),
+    inset 0 0 0 3px color-mix(in srgb, var(--champagne) 65%, transparent),
+    0 16px 34px rgba(0, 0, 0, .32),
+    0 0 22px color-mix(in srgb, var(--champagne) 26%, transparent);
   transform: translateY(-2px);
+}
+
+.venue-map-button:hover::before {
+  transform: translateX(120%);
+}
+
+.venue-map-button:hover .venue-pin-badge {
+  transform: scale(1.06);
+}
+
+.venue-map-button:hover .venue-arrow-icon {
+  transform: translate(2px, -2px);
+  color: var(--plum);
+}
+
+.venue-map-button:active {
+  transform: translateY(0);
 }
 
 @media (max-width: 600px) {
   .venue-card {
-    padding: 56px 26px;
+    padding: 60px 22px 40px;
+    border-radius: 190px 190px 10px 10px / 120px 120px 10px 10px;
   }
 
   .venue-card h2 {
-    font-size: clamp(2.4rem, 10vw, 3.6rem);
+    font-size: clamp(2.35rem, 9.5vw, 3.3rem);
   }
 
-  .venue-card p {
-    margin-top: 20px;
-    margin-bottom: 28px;
+  .venue-card p.venue-date-pill {
+    margin: 18px auto 26px;
   }
 }
 
