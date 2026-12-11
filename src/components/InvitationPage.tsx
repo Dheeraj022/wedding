@@ -133,9 +133,11 @@ export function InvitationPage() {
   const cleanupHeroPetalsRef = useRef<(() => void) | null>(null);
 
   const [opened, setOpened] = useState(false);
+  const [videoFallback, setVideoFallback] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
   const shareTimerRef = useRef<number | null>(null);
+  const videoFallbackTimerRef = useRef<number | null>(null);
   const [countdown, setCountdown] = useState<CountdownValues>({
     days: "00",
     hours: "00",
@@ -297,12 +299,25 @@ export function InvitationPage() {
   }, []);
 
   useEffect(() => {
+    const video = videoRef.current;
+    if (video) {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.setAttribute("webkit-playsinline", "true");
+      video.setAttribute("x5-playsinline", "true");
+      video.setAttribute("x5-video-player-type", "h5");
+    }
+
     return () => {
       if (heroPetalTimerRef.current !== null) {
         window.clearTimeout(heroPetalTimerRef.current);
       }
       if (shareTimerRef.current !== null) {
         window.clearTimeout(shareTimerRef.current);
+      }
+      if (videoFallbackTimerRef.current !== null) {
+        window.clearTimeout(videoFallbackTimerRef.current);
       }
       cleanupHeroPetalsRef.current?.();
     };
@@ -355,7 +370,28 @@ export function InvitationPage() {
     setOpened(true);
     document.body.classList.remove("intro-locked");
 
-    videoRef.current?.play().catch(() => undefined);
+    const video = videoRef.current;
+    if (video) {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          setVideoFallback(true);
+        });
+      }
+
+      if (videoFallbackTimerRef.current !== null) {
+        window.clearTimeout(videoFallbackTimerRef.current);
+      }
+      videoFallbackTimerRef.current = window.setTimeout(() => {
+        if (video.paused || video.currentTime < 0.05) {
+          setVideoFallback(true);
+        }
+      }, 1500);
+    }
 
     heroPetalTimerRef.current = window.setTimeout(() => {
       cleanupHeroPetalsRef.current = createPetalShower({ mode: "hero" });
@@ -452,7 +488,7 @@ export function InvitationPage() {
       {/* Opening / hero */}
       <section
         id="hero"
-        className={`hero ${opened ? "is-open" : "is-closed"}`}
+        className={`hero ${opened ? "is-open" : "is-closed"}${videoFallback ? " hero--fallback" : ""}`}
         role={opened ? undefined : "button"}
         tabIndex={opened ? -1 : 0}
         aria-label={
@@ -467,10 +503,27 @@ export function InvitationPage() {
           ref={videoRef}
           id="introVideo"
           className="hero-video"
+          src={config.media.introVideo}
           muted
           playsInline
-          preload="metadata"
+          disablePictureInPicture
+          preload="auto"
           poster={config.media.introPoster}
+          onPlaying={() => {
+            if (videoFallbackTimerRef.current !== null) {
+              window.clearTimeout(videoFallbackTimerRef.current);
+            }
+            setVideoFallback(false);
+          }}
+          onTimeUpdate={() => {
+            const video = videoRef.current;
+            if (video && video.currentTime > 0.05) {
+              if (videoFallbackTimerRef.current !== null) {
+                window.clearTimeout(videoFallbackTimerRef.current);
+              }
+              setVideoFallback(false);
+            }
+          }}
         >
           <source
             id="introVideoSource"
@@ -478,6 +531,13 @@ export function InvitationPage() {
             type="video/mp4"
           />
         </video>
+
+        <img
+          src={config.media.introFallback}
+          alt=""
+          className="hero-fallback-image"
+          aria-hidden="true"
+        />
 
         <div className="hero-veil" />
 

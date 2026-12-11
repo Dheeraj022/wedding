@@ -62,6 +62,7 @@ export interface InvitationConfig {
   media: {
     introVideo: string;
     introPoster: string;
+    introFallback: string;
     music: string;
     coupleGallery: CouplePhoto[];
   };
@@ -128,8 +129,9 @@ export const INVITATION_CONFIG: InvitationConfig = {
   },
 
   media: {
-    introVideo: "/media/realplaceholder1.mp4",
+    introVideo: "/media/realplaceholder1-web.mp4",
     introPoster: "/media/realplaceholderimage.png",
+    introFallback: "/media/realplaceholder-end.jpg",
     music: "/media/music-placeholder-newvideo1.mp3",
     coupleGallery: [
       {
