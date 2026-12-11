@@ -1366,7 +1366,7 @@ cursor: pointer;
 .share-toggle svg {
   width: 12px;
   height: 12px;
-  color: var(--champagne);
+  color: color-mix(in srgb, var(--champagne) 70%, var(--ivory));
 }
 
 .share-toggle:hover,

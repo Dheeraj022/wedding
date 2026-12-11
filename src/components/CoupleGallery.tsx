@@ -17,6 +17,7 @@ export function CoupleGallery() {
 
   const closeLightbox = useCallback(() => {
     setActiveIndex(null);
+    setPaused(false);
   }, []);
 
   const showPrevious = useCallback(() => {
@@ -84,48 +85,50 @@ export function CoupleGallery() {
         </header>
       </div>
 
-      <div
-        className={`couple-marquee reveal${paused || isOpen ? " is-paused" : ""}`}
-        onPointerDown={() => setPaused(true)}
-        onPointerUp={() => setPaused(false)}
-        onPointerCancel={() => setPaused(false)}
-        onPointerLeave={() => setPaused(false)}
-      >
-        <div className="couple-marquee-track">
-          {[0, 1].map((copyIndex) => (
-            <div
-              key={copyIndex}
-              className="couple-marquee-group"
-              aria-hidden={copyIndex === 1 ? "true" : undefined}
-            >
-              {photos.map((photo, index) => (
-                <figure
-                  key={`${copyIndex}-${photo.src}`}
-                  className="couple-card"
-                >
-                  <button
-                    type="button"
-                    className="couple-card-button"
-                    tabIndex={copyIndex === 1 ? -1 : 0}
-                    aria-label={
-                      copyIndex === 0
-                        ? `View photo ${index + 1}: ${photo.alt}`
-                        : undefined
-                    }
-                    onClick={() => setActiveIndex(index)}
+      <div className="reveal">
+        <div
+          className={`couple-marquee${paused || isOpen ? " is-paused" : ""}`}
+          onPointerDown={() => setPaused(true)}
+          onPointerUp={() => setPaused(false)}
+          onPointerCancel={() => setPaused(false)}
+          onPointerLeave={() => setPaused(false)}
+        >
+          <div className="couple-marquee-track">
+            {[0, 1].map((copyIndex) => (
+              <div
+                key={copyIndex}
+                className="couple-marquee-group"
+                aria-hidden={copyIndex === 1 ? "true" : undefined}
+              >
+                {photos.map((photo, index) => (
+                  <figure
+                    key={`${copyIndex}-${photo.src}`}
+                    className="couple-card"
                   >
-                    <div className="couple-card-inner">
-                      <img
-                        src={photo.src}
-                        alt={copyIndex === 0 ? photo.alt : ""}
-                        loading={copyIndex === 0 && index < 3 ? "eager" : "lazy"}
-                      />
-                    </div>
-                  </button>
-                </figure>
-              ))}
-            </div>
-          ))}
+                    <button
+                      type="button"
+                      className="couple-card-button"
+                      tabIndex={copyIndex === 1 ? -1 : 0}
+                      aria-label={
+                        copyIndex === 0
+                          ? `View photo ${index + 1}: ${photo.alt}`
+                          : undefined
+                      }
+                      onClick={() => setActiveIndex(index)}
+                    >
+                      <div className="couple-card-inner">
+                        <img
+                          src={photo.src}
+                          alt={copyIndex === 0 ? photo.alt : ""}
+                          loading={copyIndex === 0 && index < 3 ? "eager" : "lazy"}
+                        />
+                      </div>
+                    </button>
+                  </figure>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
