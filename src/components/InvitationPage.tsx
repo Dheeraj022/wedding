@@ -39,6 +39,92 @@ function FloralDivider() {
   );
 }
 
+/**
+ * Fine-line Mangal Kalash motif displayed above the Hindi Ganesh invocation.
+ */
+function SacredKalashMotif({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      className={`kalash-motif${className ? ` ${className}` : ""}`}
+      viewBox="0 0 64 56"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* Mango leaves */}
+      <path
+        d="M32 16C26 10 19 9 14 12C18 15 24 18 29 19"
+        stroke="currentColor"
+        strokeWidth="1.15"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M32 16C38 10 45 9 50 12C46 15 40 18 35 19"
+        stroke="currentColor"
+        strokeWidth="1.15"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M25 18C22 14 21 9 23 5C26 8 28 12 29 17"
+        stroke="currentColor"
+        strokeWidth="1.05"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M39 18C42 14 43 9 41 5C38 8 36 12 35 17"
+        stroke="currentColor"
+        strokeWidth="1.05"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Sacred coconut */}
+      <path
+        d="M26 20C26 15.2 28.7 12 32 12C35.3 12 38 15.2 38 20"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+      <circle cx="32" cy="17" r="1.2" fill="currentColor" />
+      {/* Kalash rim & neck */}
+      <path
+        d="M22 21H42C41 23 40 24.5 40 25.5H24C24 24.5 23 23 22 21Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+      {/* Kalash vessel */}
+      <path
+        d="M24 25.5C18.5 28.5 17 36.5 20.5 42C22.8 45.6 27 47.5 32 47.5C37 47.5 41.2 45.6 43.5 42C47 36.5 45.5 28.5 40 25.5"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Swastika / sacred bindu ornament on vessel */}
+      <path
+        d="M32 32V40M28 36H36"
+        stroke="currentColor"
+        strokeWidth="1.05"
+        strokeLinecap="round"
+      />
+      <circle cx="29.5" cy="33.5" r="0.7" fill="currentColor" />
+      <circle cx="34.5" cy="33.5" r="0.7" fill="currentColor" />
+      <circle cx="29.5" cy="38.5" r="0.7" fill="currentColor" />
+      <circle cx="34.5" cy="38.5" r="0.7" fill="currentColor" />
+      {/* Base pedestal */}
+      <path
+        d="M24 47.5L22 51H42L40 47.5"
+        stroke="currentColor"
+        strokeWidth="1.15"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function InvitationPage() {
   const config = INVITATION_CONFIG;
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -48,6 +134,8 @@ export function InvitationPage() {
 
   const [opened, setOpened] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
+  const shareTimerRef = useRef<number | null>(null);
   const [countdown, setCountdown] = useState<CountdownValues>({
     days: "00",
     hours: "00",
@@ -213,9 +301,54 @@ export function InvitationPage() {
       if (heroPetalTimerRef.current !== null) {
         window.clearTimeout(heroPetalTimerRef.current);
       }
+      if (shareTimerRef.current !== null) {
+        window.clearTimeout(shareTimerRef.current);
+      }
       cleanupHeroPetalsRef.current?.();
     };
   }, []);
+
+  const handleShareInvitation = useCallback(
+    async (event: React.MouseEvent<HTMLButtonElement>) => {
+      event.stopPropagation();
+      const shareUrl = window.location.href;
+      const shareText =
+        "You are warmly invited to the Wedding of Dheeraj and Gitanjali · 2 February 2027 (Kondli Barat Ghar) & Reception on 3 February 2027 (Yadhuvanshi Farm House).";
+
+      if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+        try {
+          await navigator.share({
+            title: config.site.title,
+            text: shareText,
+            url: shareUrl,
+          });
+          return;
+        } catch (error) {
+          if (error instanceof DOMException && error.name === "AbortError") {
+            return;
+          }
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+      } catch {
+        const input = document.createElement("input");
+        input.value = shareUrl;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+      }
+
+      setShareCopied(true);
+      if (shareTimerRef.current !== null) {
+        window.clearTimeout(shareTimerRef.current);
+      }
+      shareTimerRef.current = window.setTimeout(() => setShareCopied(false), 2400);
+    },
+    [config.site.title],
+  );
 
   const openInvitation = useCallback(() => {
     if (opened) return;
@@ -271,6 +404,33 @@ export function InvitationPage() {
         loop
         preload="none"
       />
+
+      {opened && (
+        <button
+          id="shareToggle"
+          className={`share-toggle${shareCopied ? " is-copied" : ""}`}
+          type="button"
+          aria-label="Share wedding invitation"
+          onClick={handleShareInvitation}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+          <span>{shareCopied ? "Copied" : "Share"}</span>
+        </button>
+      )}
 
       <button
         id="musicToggle"
@@ -383,6 +543,7 @@ export function InvitationPage() {
           <div className="welcome-copy reveal">
             <span className="eyebrow">Wedding of Dheeraj and Gitanjali</span>
             <h2>{config.copy.welcomeTitle}</h2>
+            <SacredKalashMotif className="kalash-motif--welcome" />
             <p className="welcome-hindi-invocation" lang="hi">
               {config.copy.ganeshInvocation}
             </p>
@@ -617,6 +778,7 @@ export function InvitationPage() {
           <span className="ornament light" aria-hidden="true">
             <i />
           </span>
+          <SacredKalashMotif className="kalash-motif--closing" />
           <p className="ganesh-invocation" lang="hi">
             {config.copy.closingHindi}
           </p>
@@ -627,6 +789,29 @@ export function InvitationPage() {
           <small id="closingDetails">
             {`Wedding: ${config.wedding.date} · ${config.wedding.venue}  |  Reception: ${config.wedding.receptionDate} · ${config.wedding.receptionVenue}`}
           </small>
+
+          <button
+            type="button"
+            className="share-invite-button"
+            onClick={handleShareInvitation}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <span>{shareCopied ? "Invitation Link Copied" : "Share Invitation"}</span>
+          </button>
         </div>
       </footer>
     </main>
