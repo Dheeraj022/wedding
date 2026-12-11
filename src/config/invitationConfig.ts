@@ -130,7 +130,7 @@ export const INVITATION_CONFIG: InvitationConfig = {
   media: {
     introVideo: "/media/realplaceholder1.mp4",
     introPoster: "/media/realplaceholderimage.png",
-    music: "/media/music-placeholder.mp3",
+    music: "/media/music-placeholder-newvideo1.mp3",
     coupleGallery: [
       {
         src: "/media/Couple/87AE88CE-DBE5-41AE-9C98-999A7A900265.PNG",
