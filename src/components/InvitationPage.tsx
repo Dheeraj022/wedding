@@ -879,6 +879,18 @@ export function InvitationPage() {
             {`Wedding: ${config.wedding.date} · ${config.wedding.venue}  |  Reception: ${config.wedding.receptionDate} · ${config.wedding.receptionVenue}`}
           </small>
 
+          <div className="closing-compliments">
+            <span className="closing-compliments-label">
+              {config.copy.closingComplimentsLabel}
+            </span>
+            <strong className="closing-compliments-from">
+              {config.copy.closingComplimentsFrom}
+            </strong>
+            <p className="closing-compliments-note">
+              &ldquo;{config.copy.closingComplimentsNote}&rdquo;
+            </p>
+          </div>
+
           <button
             type="button"
             className="share-invite-button"

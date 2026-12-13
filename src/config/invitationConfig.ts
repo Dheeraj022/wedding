@@ -52,6 +52,9 @@ export interface InvitationConfig {
     welcomeBody: string;
     closing: string;
     closingHindi: string;
+    closingComplimentsLabel: string;
+    closingComplimentsFrom: string;
+    closingComplimentsNote: string;
   };
   wedding: {
     isoDate: string;
@@ -123,6 +126,9 @@ export const INVITATION_CONFIG: InvitationConfig = {
       "With the divine blessings of Shri Ganesh Ji and our elders, our families joyfully invite you to celebrate the wedding of Dheeraj and Gitanjali.",
     closing: "आपकी उपस्थिति एवं आशीर्वाद हमारे लिए अमूल्य होंगे।",
     closingHindi: "श्री गणेशाय नमः",
+    closingComplimentsLabel: "Best Compliments From",
+    closingComplimentsFrom: "Advait (Ladoo)",
+    closingComplimentsNote: "Mera chachu ki shaadi m jallul jallul ana",
   },
 
   wedding: {
