@@ -611,6 +611,35 @@ export function InvitationPage() {
             <p className="welcome-hindi-blessing" lang="hi">
               {config.copy.welcomeHindiBlessing}
             </p>
+
+            <div className="family-blessings" aria-label="Family details and elders' blessings">
+              <div className="family-card">
+                <span className="family-card-eyebrow">Groom&apos;s Family</span>
+                <h3>{config.couple.groom.name}</h3>
+                <div className="family-line">
+                  <span>{config.couple.groom.grandparentsRelation}</span>
+                  <strong>{config.couple.groom.grandparents}</strong>
+                </div>
+                <div className="family-line">
+                  <span>Son of</span>
+                  <strong>{config.couple.groom.parents}</strong>
+                </div>
+              </div>
+
+              <div className="family-card">
+                <span className="family-card-eyebrow">Bride&apos;s Family</span>
+                <h3>{config.couple.bride.name}</h3>
+                <div className="family-line">
+                  <span>{config.couple.bride.grandparentsRelation}</span>
+                  <strong>{config.couple.bride.grandparents}</strong>
+                </div>
+                <div className="family-line">
+                  <span>Daughter of</span>
+                  <strong>{config.couple.bride.parents}</strong>
+                </div>
+              </div>
+            </div>
+
             <div id="welcomeSignature" className="signature">
               {groomFirst} <span aria-label="and">❤️</span> {brideFirst}
             </div>

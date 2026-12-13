@@ -782,6 +782,81 @@ main {
   color: var(--mauve);
 }
 
+.family-blessings {
+  display: grid;
+  gap: 18px;
+  margin: 28px auto 0;
+  max-width: 680px;
+}
+
+@media (min-width: 640px) {
+  .family-blessings {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+}
+
+.family-card {
+  position: relative;
+  padding: 24px 20px;
+  text-align: center;
+  background: color-mix(in srgb, var(--lavender) 24%, var(--ivory));
+  border: 1px solid color-mix(in srgb, var(--champagne) 45%, transparent);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--plum) 7%, transparent);
+}
+
+.family-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid color-mix(in srgb, var(--champagne) 22%, transparent);
+  pointer-events: none;
+}
+
+.family-card-eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: .58rem;
+  font-weight: 650;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.family-card h3 {
+  margin: 8px 0 14px;
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 5vw, 2.45rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--plum);
+}
+
+.family-line {
+  margin-top: 10px;
+}
+
+.family-line span {
+  display: block;
+  font-family: var(--font-body);
+  font-size: .58rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--mauve);
+}
+
+.family-line strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--plum);
+}
+
 .signature, .closing-names {
   color: var(--mauve);
   margin-top: 26px;

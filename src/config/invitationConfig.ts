@@ -32,11 +32,15 @@ export interface InvitationConfig {
       name: string;
       relation: string;
       parents: string;
+      grandparentsRelation: string;
+      grandparents: string;
     };
     bride: {
       name: string;
       relation: string;
       parents: string;
+      grandparentsRelation: string;
+      grandparents: string;
     };
   };
   copy: {
@@ -97,11 +101,15 @@ export const INVITATION_CONFIG: InvitationConfig = {
       name: "Dheeraj",
       relation: "S/o",
       parents: "Naresh Kumar & Kiran Devi",
+      grandparentsRelation: "Grandson of",
+      grandparents: "Shri Lt. Gulzari Lal and Premwati",
     },
     bride: {
       name: "Gitanjali",
       relation: "D/o",
       parents: "Sanjiv Kumar & Manju Azad",
+      grandparentsRelation: "Granddaughter of",
+      grandparents: "Smt. Shakuntala Devi & Lt. Sh. Kanwar Singh",
     },
   },
 
@@ -168,9 +176,9 @@ export const INVITATION_CONFIG: InvitationConfig = {
     {
       date: "2 February 2027",
       shortDate: "2 Feb 2027",
-      time: "7:00 PM",
+      time: "5:00 PM",
       title: "Baraat",
-      note: "2 February 2027 · 7:00 PM",
+      note: "2 February 2027 · 5:00 PM",
     },
     {
       date: "2 February 2027",
@@ -182,9 +190,10 @@ export const INVITATION_CONFIG: InvitationConfig = {
     {
       date: "3 February 2027",
       shortDate: "3 Feb 2027",
+      time: "7:00 PM",
       venue: "Yadhuvanshi Farm House",
       title: "Reception Ceremony",
-      note: "3 February 2027 · Yadhuvanshi Farm House",
+      note: "3 February 2027 · 7:00 PM · Yadhuvanshi Farm House",
     },
   ],
 
@@ -199,7 +208,7 @@ export const INVITATION_CONFIG: InvitationConfig = {
     {
       id: "reception-venue",
       eyebrow: "Reception Venue",
-      dateLabel: "Reception Ceremony · 3 February 2027",
+      dateLabel: "Reception Ceremony · 3 February 2027 · 7:00 PM",
       name: "Yadhuvanshi Farm House",
       mapUrl: "https://share.google/U0WTsMKNoWEekqAdX",
     },

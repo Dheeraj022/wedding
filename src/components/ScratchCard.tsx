@@ -290,7 +290,7 @@ export function ScratchCard() {
 
         <p id="scratchNote" className="scratch-note reveal">
           {revealed
-            ? "Reception on 3 February 2027 at Yadhuvanshi Farm House."
+            ? "Reception on 3 February 2027 at 7:00 PM · Yadhuvanshi Farm House."
             : "Use your finger or cursor to uncover the wedding date."}
         </p>
       </div>
