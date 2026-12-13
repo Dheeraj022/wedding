@@ -924,6 +924,102 @@ main {
   outline-offset: 4px;
 }
 
+.scratch-hint {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+
+.scratch-hint.is-hidden {
+  opacity: 0;
+}
+
+.scratch-hint-trail {
+  width: clamp(92px, 24vw, 126px);
+  height: auto;
+  color: color-mix(in srgb, var(--plum) 42%, transparent);
+  margin-bottom: -24px;
+}
+
+.scratch-hand-rig {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: scratch-hand-motion 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 6px 12px color-mix(in srgb, var(--plum) 28%, transparent));
+}
+
+.scratch-hand-ripple {
+  position: absolute;
+  top: 2px;
+  left: 11px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--plum) 55%, transparent);
+  animation: scratch-tip-pulse 2.5s ease-out infinite;
+}
+
+.scratch-hand-icon {
+  width: 38px;
+  height: 38px;
+  transform: rotate(-10deg);
+}
+
+.scratch-hint-label {
+  margin-top: 2px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ivory) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--champagne) 48%, transparent);
+  font-family: var(--font-body);
+  font-size: .56rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--plum);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--plum) 12%, transparent);
+}
+
+@keyframes scratch-hand-motion {
+  0% {
+    transform: translate(-34px, 6px) rotate(-8deg);
+  }
+  25% {
+    transform: translate(-8px, -10px) rotate(0deg);
+  }
+  50% {
+    transform: translate(16px, 8px) rotate(6deg);
+  }
+  75% {
+    transform: translate(36px, -8px) rotate(2deg);
+  }
+  100% {
+    transform: translate(-34px, 6px) rotate(-8deg);
+  }
+}
+
+@keyframes scratch-tip-pulse {
+  0%, 100% {
+    opacity: .15;
+    transform: scale(.75);
+  }
+  50% {
+    opacity: .65;
+    transform: scale(1.45);
+  }
+}
+
 .scratch-wrap.is-revealed {
   animation: date-celebrate .85s cubic-bezier(.2,.8,.2,1);
 }
@@ -1519,22 +1615,22 @@ cursor: pointer;
 
 .countdown strong {
   display: block;
-  font-family: var(--font-display);
-  font-size: clamp(3.1rem, 12vw, 6.8rem);
-  font-weight: 400;
-  letter-spacing: -.055em;
-  line-height: 1;
-    color: var(--plum);
-
+  font-family: var(--font-body);
+  font-size: clamp(2.5rem, 9.5vw, 5.2rem);
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.03em;
+  line-height: 1.05;
+  color: var(--plum);
 }
 
 .countdown span {
   display: block;
-  font-size: .58rem;
-  font-weight: 650;
-  letter-spacing: .22em;
-  margin-top: 7px;
-  opacity: .68;
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  margin-top: 8px;
+  opacity: .85;
   text-transform: uppercase;
   color: var(--mauve);
 }
@@ -2735,6 +2831,7 @@ textarea:focus-visible {
 .date-main {
   color: var(--plum);
   font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
   font-size: clamp(1.7rem, 4.8vw, 3.2rem);
   font-weight: 700;
   letter-spacing: -.025em;

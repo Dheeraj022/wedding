@@ -14,6 +14,7 @@ export function ScratchCard() {
   const revealedRef = useRef(false);
   const cleanupPetalRef = useRef<(() => void) | null>(null);
   const [revealed, setRevealed] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
 
   const prepareCanvas = useCallback(() => {
     const canvas = canvasRef.current;
@@ -155,6 +156,7 @@ export function ScratchCard() {
     const canvas = canvasRef.current;
     if (revealedRef.current || !canvas) return;
 
+    setHasInteracted(true);
     drawingRef.current = true;
     canvas.setPointerCapture(event.pointerId);
 
@@ -229,19 +231,59 @@ export function ScratchCard() {
             </div>
 
             {!revealed && (
-              <canvas
-                ref={canvasRef}
-                id="scratchCanvas"
-                className="scratch-canvas"
-                role="button"
-                tabIndex={0}
-                aria-label="Scratch to reveal the wedding date of Dheeraj and Gitanjali. Press Enter to reveal."
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={stopDrawing}
-                onPointerCancel={stopDrawing}
-                onKeyDown={handleKeyDown}
-              />
+              <>
+                <canvas
+                  ref={canvasRef}
+                  id="scratchCanvas"
+                  className="scratch-canvas"
+                  role="button"
+                  tabIndex={0}
+                  aria-label="Scratch to reveal the wedding date of Dheeraj and Gitanjali. Press Enter to reveal."
+                  onPointerDown={handlePointerDown}
+                  onPointerMove={handlePointerMove}
+                  onPointerUp={stopDrawing}
+                  onPointerCancel={stopDrawing}
+                  onKeyDown={handleKeyDown}
+                />
+
+                <div
+                  className={`scratch-hint${hasInteracted ? " is-hidden" : ""}`}
+                  aria-hidden="true"
+                >
+                  <svg
+                    className="scratch-hint-trail"
+                    viewBox="0 0 120 44"
+                    fill="none"
+                  >
+                    <path
+                      d="M14 28C28 10 42 36 58 18C74 4 88 34 106 16"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeDasharray="4 6"
+                    />
+                  </svg>
+
+                  <div className="scratch-hand-rig">
+                    <span className="scratch-hand-ripple" />
+                    <svg
+                      className="scratch-hand-icon"
+                      viewBox="0 0 36 36"
+                      fill="none"
+                    >
+                      <path
+                        d="M14.5 6.5C14.5 5.12 15.62 4 17 4C18.38 4 19.5 5.12 19.5 6.5V15.2C20.2 14.6 21.1 14.3 22 14.5C23.1 14.7 23.9 15.5 24.2 16.5C24.9 16 25.8 15.8 26.7 16.1C27.8 16.5 28.5 17.5 28.5 18.7V23.2C28.5 28.1 24.7 32 19.8 32H17.4C14.3 32 11.4 30.4 9.8 27.7L6.9 22.8C6.2 21.6 6.6 20.1 7.7 19.3C8.8 18.6 10.3 18.9 11.1 20L14.5 24.4V6.5Z"
+                        fill="#FAF6EF"
+                        stroke="#5D4C3E"
+                        strokeWidth="1.6"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </div>
+
+                  <span className="scratch-hint-label">Scratch here</span>
+                </div>
+              </>
             )}
           </div>
         </div>
